@@ -101,6 +101,8 @@ main{max-width:1180px;margin:auto;padding:20px 18px 120px}
 .li .n .price{font-size:14.5px}
 .li .add{padding:8px 12px}
 
+.adm-btn{flex-shrink:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:19px;background:var(--panel2);border:1px solid var(--line)}
+body.adm .adm-btn{background:#ffd37a;border-color:#ffd37a}
 /* promoções */
 .price.promo s{color:var(--muted);font-weight:400;font-size:.8em;margin-right:4px}
 .price.promo{color:#ffd37a}
@@ -242,7 +244,8 @@ legend{font-weight:700;margin-bottom:8px;font-size:14px}
       <span><b>Temakeria Oishii</b><small>Delivery · Caldas Novas</small></span>
     </a>
     <label class="search"><span aria-hidden="true">⌕</span><span class="sr">Buscar no cardápio</span><input id="q" type="search" placeholder="Buscar temaki, hot roll, bebidas..." autocomplete="off"></label>
-    <button class="cart-btn" id="cartBtn" aria-label="Abrir meu pedido"><span aria-hidden="true">🛒</span><span class="lb">Meu pedido</span><span class="badge" id="badge">0</span></button>
+    <button class="adm-btn" id="admBtn" type="button" aria-label="Painel do dono (promoções)" title="Painel do dono">👤</button>
+    <button class="cart-btn" id="cartBtn"aria-label="Abrir meu pedido"><span aria-hidden="true">🛒</span><span class="lb">Meu pedido</span><span class="badge" id="badge">0</span></button>
   </div>
   <nav class="tabs" id="tabs" aria-label="Categorias do cardápio"></nav>
 </header>
@@ -636,7 +639,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)fetchPromo
     if(id==='aCp'){(navigator.clipboard?navigator.clipboard.writeText(code()):Promise.reject()).then(()=>toast('Código copiado ✓'),()=>prompt('Copie o código:',code()))}
   });
   A.addEventListener('click',e=>{if(e.target===A)close()});
-  $('#admFab').onclick=entrar;
+  $('#admFab').onclick=entrar;$('#admBtn').onclick=entrar;
   /* atalho no celular: tocar 5 vezes seguidas no logo (topo ou rodapé) abre o painel */
   let taps=0,tt;
   document.addEventListener('click',e=>{
