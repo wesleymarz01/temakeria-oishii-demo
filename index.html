@@ -136,6 +136,10 @@ body.adm #admBan{display:block}
 .empty-search{display:none;text-align:center;color:var(--muted);padding:40px 0}
 
 /* ---------- Footer ---------- */
+/* mesa */
+.mesa-badge{flex-shrink:0;padding:8px 13px;border-radius:999px;background:linear-gradient(135deg,#ff8a2b,#e0334f);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 4px 14px #e0334f55}
+.mesa-badge b{font-size:16px}
+@media(max-width:560px){.nav{gap:8px}.mesa-badge{padding:7px 10px;font-size:12.5px}.brand b{font-size:17px}}
 footer{margin-top:60px;text-align:center;padding:36px 18px 110px;border-top:1px solid var(--line);background:radial-gradient(ellipse at 50% 0,#230b12,transparent 70%)}
 footer img{width:84px;height:84px;border-radius:50%;margin:0 auto 10px;box-shadow:0 0 0 2px #8f1a2c}
 footer .slogan{margin:6px 0}
@@ -463,7 +467,8 @@ const $=s=>document.querySelector(s);
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ITEM={};
-const vsrc=k=>(window.VID&&VID[k])||`img/${k}.mp4`;
+const vcache={};
+const vsrc=k=>vcache[k]||(window.VID&&VID[k])||`img/${k}.mp4`;
 const src=k=>(window.IMG&&IMG[k])||`img/${k}.jpg`;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 /* ===== PROMOÇÕES: % de desconto por item (publicadas em promos.js; rascunho só no modo painel) ===== */
@@ -516,7 +521,6 @@ function render(){
     <div class="${c.lista?'list':'grid'}">${c.itens.map(i=>c.lista?row(i,c):card(i,c.promo?ITEM[i.id].cat:c)).join('')}</div></section>`).join('');
   const fl=[];
   if(CONFIG.INSTAGRAM)fl.push(`<a href="https://instagram.com/${esc(CONFIG.INSTAGRAM)}" target="_blank" rel="noopener">Instagram @${esc(CONFIG.INSTAGRAM)}</a>`);
-  if(CONFIG.LINKS)fl.push(`<a href="${esc(CONFIG.LINKS)}" target="_blank" rel="noopener">Nossos links</a>`);
   $('#footLinks').innerHTML=fl.join(' · ');
 }
 render();
@@ -560,12 +564,27 @@ function drawCart(){
     <div class="qty"><button data-q="${l.k}" data-d="-1" aria-label="Diminuir">−</button><b>${l.q}</b><button data-q="${l.k}" data-d="1" aria-label="Aumentar">+</button></div></div>`).join('')
     :'<div class="empty"><div>🍣</div><h3>Seu pedido está vazio</h3><p>Escolha algo delicioso no cardápio.</p></div>';
   $('#sub').textContent=money(subtotal());
-  $('#feeNote').textContent=(ls.some(l=>l.i.preco==null)?'Itens “consulte” serão confirmados no WhatsApp. ':'')+(tipo()==='Entrega'?'Taxa de entrega combinada no WhatsApp.':'Retirada no local — sem taxa.');
+  $('#feeNote').textContent=(ls.some(l=>l.i.preco==null)?'Itens “consulte” serão confirmados no WhatsApp. ':'')+(MESA?`Pedido para a Mesa ${MESA} — sem taxa.`:tipo()==='Entrega'?'Taxa de entrega combinada no WhatsApp.':'Retirada no local — sem taxa.');
 }
 $('#items').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const k=b.dataset.q;cart[k]=(cart[k]||0)+ +b.dataset.d;if(cart[k]<=0)delete cart[k];save()});
 
 /* formulário */
-const F=$('#form');const tipo=()=>F.tipo.value;
+/* Atendimento na mesa: o QR code de cada mesa abre o site com ?mesa=N */
+const MESA=(()=>{let m=null;try{m=new URLSearchParams(location.search).get('mesa')}catch{}
+  try{if(m)sessionStorage.setItem('oishi.mesa',m);else m=sessionStorage.getItem('oishi.mesa')}catch{}
+  m=String(m||'').trim();return /^\d{1,3}$/.test(m)&&+m>0?String(+m):''})();
+const F=$('#form');
+if(MESA){
+  F.querySelector('legend').textContent='Seu pedido será levado até a mesa';
+  F.querySelector('.seg').innerHTML=`<label><input type="radio" name="tipo" value="Mesa" checked><span>🪑 Mesa ${MESA}</span></label>`;
+  F.nome.closest('label').querySelector('span').textContent='Seu nome (opcional)';
+  F.nome.required=false;
+  document.title=`Mesa ${MESA} | Temakeria Oishi`;
+  const hc=document.querySelectorAll('.hero .chip')[1];if(hc)hc.innerHTML=`🪑 Você está na <b>Mesa ${MESA}</b>`;
+  const kb=document.createElement('div');kb.className='mesa-badge';kb.innerHTML=`🪑 Mesa <b>${MESA}</b>`;
+  document.querySelector('.cart-btn').before(kb);
+}
+const tipo=()=>F.tipo.value;
 const saved=store.get('oishii.cliente',{});['nome','endereco'].forEach(n=>{if(saved[n])F[n].value=saved[n]});
 function formUI(){$('#endFld').classList.toggle('hide',tipo()!=='Entrega');$('#trocoFld').classList.toggle('hide',F.pag.value!=='Dinheiro');drawCart()}
 F.addEventListener('change',formUI);
@@ -577,11 +596,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
 
 $('#send').onclick=()=>{
   const nome=F.nome.value.trim(),end=F.endereco.value.trim(),t=tipo(),pag=F.pag.value,troco=F.troco.value.trim(),obs=F.obs.value.trim();
-  if(!nome)return fail('Informe seu nome.',F.nome);
+  if(!nome&&!MESA)return fail('Informe seu nome.',F.nome);
   if(t==='Entrega'&&end.length<8)return fail('Informe o endereço completo para entrega.',F.endereco);
   $('#err').textContent='';
   store.set('oishii.cliente',{nome,endereco:end});
-  const L=['*Novo pedido — Temakeria Oishi* 🍣','',`*Cliente:* ${nome}`,`*Recebimento:* ${t}`];
+  const L=MESA?[`*Novo pedido — MESA ${MESA}* 🪑`,'',`*Cliente:* ${nome||'(não informado)'}`,`*Recebimento:* Na mesa ${MESA} (consumo no local)`]:['*Novo pedido — Temakeria Oishi* 🍣','',`*Cliente:* ${nome}`,`*Recebimento:* ${t}`];
   if(t==='Entrega')L.push(`*Endereço:* ${end}`);
   L.push(`*Pagamento:* ${pag}${pag==='Dinheiro'&&troco?` (troco para R$ ${troco})`:''}`,'','*Itens:*');
   lines().forEach(l=>L.push(`${l.q}x ${l.nome}${l.i.off?` (promo -${l.i.off}%)`:''} —${l.i.preco==null?'valor a confirmar':money(l.i.preco*l.q)}`));
@@ -603,6 +622,21 @@ async function fetchPromos(){
 }
 fetchPromos();setInterval(()=>{if(!document.hidden)fetchPromos()},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)fetchPromos()});
+
+/* Pré-carrega os vídeos em segundo plano (só com conexão boa e sem economia de dados) */
+(function(){
+  const c=navigator.connection||{};
+  if(c.saveData||/(^|-)2g$/.test(c.effectiveType||''))return;
+  const keys=[...new Set(Object.values(ITEM).map(i=>i.video).filter(Boolean))].filter(k=>!(window.VID&&VID[k]));
+  const run=async()=>{
+    for(const k of keys){
+      if(document.hidden)return;
+      try{const r=await fetch(`img/${k}.mp4`);if(!r.ok)continue;vcache[k]=URL.createObjectURL(await r.blob())}catch{return}
+    }
+  };
+  const go=()=>(window.requestIdleCallback||(f=>setTimeout(f,1500)))(run);
+  document.readyState==='complete'?go():addEventListener('load',go,{once:true});
+})();
 
 /* Segure para ver o vídeo do item */
 (function(){
