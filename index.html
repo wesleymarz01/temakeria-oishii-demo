@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Temakeria Oishii | Delivery em Caldas Novas</title>
+<title>Temakeria Oishi | Delivery em Caldas Novas</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Temakeria Oishii — temakis, hot rolls, combinados e muito mais. Peça pelo WhatsApp em Caldas Novas - GO.">
+<meta name="description" content="Temakeria Oishi — temakis, hot rolls, combinados e muito mais. Peça pelo WhatsApp em Caldas Novas - GO.">
 <meta name="theme-color" content="#0a0506">
-<meta property="og:title" content="Temakeria Oishii — Sabor que encanta, momentos que ficam!">
+<meta property="og:title" content="Temakeria Oishi — Sabor que encanta, momentos que ficam!">
 <meta property="og:description" content="Cardápio completo com pedido direto pelo WhatsApp. Caldas Novas - GO.">
 <meta property="og:image" content="img/logo-circulo.jpg">
 <link rel="icon" href="img/favicon.png">
@@ -141,6 +141,9 @@ footer img{width:84px;height:84px;border-radius:50%;margin:0 auto 10px;box-shado
 footer .slogan{margin:6px 0}
 footer p{color:var(--muted);font-size:15px;margin:4px 0}
 footer a{color:var(--sakura)}
+footer .credit{margin-top:22px;padding-top:16px;border-top:1px solid #ffffff12;font-size:13px;color:#a89a96}
+footer .credit a{text-decoration:none}
+footer .credit a:hover{text-decoration:underline;color:#fff}
 
 /* ---------- Barra flutuante + carrinho ---------- */
 .bar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:25;width:min(560px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -229,6 +232,49 @@ legend{font-weight:700;margin-bottom:8px;font-size:15.5px}
 #vov .cap{text-align:center;line-height:1.35}
 #vov .cap b{display:block;font-size:16px}
 #vov .cap span{font-size:12px;color:var(--muted)}
+
+/* ---------- Vida e cor (09/12) ---------- */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(520px 380px at 8% 12%,#e0334f26,transparent 70%),radial-gradient(480px 360px at 95% 38%,#f2a0b31c,transparent 70%),radial-gradient(520px 400px at 20% 92%,#e2c48a18,transparent 70%)}
+.hero{background:radial-gradient(ellipse at 78% 45%,#7a1530 0%,#34101a 42%,#0b0607 80%),linear-gradient(120deg,#0000,#e2c48a10)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 40%,#ffffff12 50%,transparent 60%);background-size:250% 100%;animation:shine 7s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:130% 0}50%{background-position:-30% 0}}
+.hero-art img{animation:float 6s ease-in-out infinite,glow 4s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 14px #e0334f55)}50%{filter:drop-shadow(0 0 30px #f2a0b3aa)}}
+.fall{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.fall svg{position:absolute;top:-30px;width:18px;height:18px;color:var(--sakura);opacity:0;animation:fall 11s linear infinite}
+.fall svg:nth-child(2n){color:#ff7f9b;width:14px;height:14px}
+.fall svg:nth-child(3n){color:#ffd6df;width:22px;height:22px}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.9}90%{opacity:.8}100%{transform:translate(70px,520px) rotate(420deg);opacity:0}}
+.petal{animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-15deg) translateY(0)}50%{transform:rotate(20deg) translateY(-8px)}}
+.kanji{color:#ffb3c3;text-shadow:0 0 14px #e0334f66}
+.hero h1{background:linear-gradient(180deg,#fff7ee 30%,#f6c9a0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.slogan{color:#f4d18b;text-shadow:0 0 18px #e2c48a44}
+.chip:nth-child(1){background:#e0334f22;border-color:#e0334f66}
+.chip:nth-child(2){background:#2fb67a1f;border-color:#2fb67a66}
+.chip:nth-child(3){background:#ff8a2b22;border-color:#ff8a2b77}
+.cta{animation:ctapulse 2.6s ease-in-out infinite}
+@keyframes ctapulse{0%,100%{box-shadow:0 8px 24px #b3172f55}50%{box-shadow:0 8px 34px #e0334faa,0 0 0 6px #e0334f1f}}
+.tab:hover{border-color:var(--sakura);color:#fff;background:#2a1018}
+.cat-h::after{content:"";flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,#e0334f88,#f2a0b344,transparent)}
+.cat:nth-of-type(3n+2) .cat-h::after{background:linear-gradient(90deg,#e2c48a99,#ff8a2b44,transparent)}
+.cat:nth-of-type(3n) .cat-h::after{background:linear-gradient(90deg,#f2a0b3aa,#b38cff44,transparent)}
+.card{box-shadow:0 6px 18px #0006}
+.card:hover{border-color:#e0334f;transform:translateY(-4px);box-shadow:0 14px 34px #b3172f40}
+.ph img{transition:transform .5s}
+.card:hover .ph img{transform:scale(1.06)}
+.hint{z-index:3}
+.ph::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,#1a0f12cc);pointer-events:none}
+.tag{background:linear-gradient(135deg,#ff8a2b,#e0334f);box-shadow:0 4px 12px #0007;z-index:2}
+.price{color:#ffd37a;text-shadow:0 0 14px #ffd37a33}
+.pcs li:before{color:var(--sakura)}
+.add{transition:.2s}
+.add:hover{background:linear-gradient(135deg,var(--red-hi),var(--red));box-shadow:0 0 16px #e0334f77;transform:translateY(-1px)}
+.li{transition:.2s}
+.li:hover{border-color:#e0334f99;background:linear-gradient(90deg,#2a1218,var(--panel))}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero-art img,.fall svg,.petal,.cta{animation:none}}
 </style>
 </head>
 <body>
@@ -239,9 +285,9 @@ legend{font-weight:700;margin-bottom:8px;font-size:15.5px}
 
 <header class="top">
   <div class="nav">
-    <a class="brand" href="#inicio" aria-label="Temakeria Oishii — início">
+    <a class="brand" href="#inicio" aria-label="Temakeria Oishi — início">
       <img src="img/logo-circulo.jpg" alt="">
-      <span><b>Temakeria Oishii</b><small>Delivery · Caldas Novas</small></span>
+      <span><b>Temakeria Oishi</b><small>Delivery · Caldas Novas</small></span>
     </a>
     <label class="search"><span aria-hidden="true">⌕</span><span class="sr">Buscar no cardápio</span><input id="q" type="search" placeholder="Buscar temaki, hot roll, bebidas..." autocomplete="off"></label>
     <button class="adm-btn" id="admBtn" type="button" aria-label="Painel do dono (promoções)" title="Painel do dono">👤</button>
@@ -253,15 +299,16 @@ legend{font-weight:700;margin-bottom:8px;font-size:15.5px}
 <main id="inicio">
   <section class="hero">
     <div class="hero-txt">
-      <div class="kanji">美味 · OISHII · DELICIOSO</div>
-      <h1>Temakeria <br>Oishii</h1>
+      <div class="kanji">美味 · OISHI · DELICIOSO</div>
+      <h1>Temakeria <br>Oishi</h1>
       <p class="slogan">Sabor que encanta, momentos que ficam!</p>
       <p class="sub">A vivência japonesa que chega até a sua mesa. Monte seu pedido aqui e finalize em um toque pelo WhatsApp.</p>
       <div class="chips"><span class="chip">📍 Caldas Novas — GO</span><span class="chip">🛵 Entrega ou retirada</span><span class="chip">🔥 Temakis também na versão Hot</span></div>
       <a class="cta" href="#temaki">Ver cardápio <span aria-hidden="true">→</span></a>
     </div>
+    <div class="fall" aria-hidden="true"><svg style="left:6%;animation-delay:0s;animation-duration:11s"><use href="#sakura"/></svg><svg style="left:18%;animation-delay:3s;animation-duration:13s"><use href="#sakura"/></svg><svg style="left:30%;animation-delay:6s;animation-duration:10s"><use href="#sakura"/></svg><svg style="left:42%;animation-delay:1.5s;animation-duration:12s"><use href="#sakura"/></svg><svg style="left:55%;animation-delay:8s;animation-duration:11s"><use href="#sakura"/></svg><svg style="left:66%;animation-delay:4s;animation-duration:14s"><use href="#sakura"/></svg><svg style="left:78%;animation-delay:9s;animation-duration:10s"><use href="#sakura"/></svg><svg style="left:90%;animation-delay:2s;animation-duration:12s"><use href="#sakura"/></svg></div>
     <div class="hero-art">
-      <img src="img/emblema.jpg" alt="Mascotes da Temakeria Oishii com o kanji 美味 (delicioso)" fetchpriority="high">
+      <img src="img/emblema.jpg" alt="Logo da Temakeria Oishi com os mascotes e o kanji 美味 (delicioso)" fetchpriority="high">
       <svg class="petal" style="left:4%;top:12%"><use href="#sakura"/></svg>
       <svg class="petal" style="right:6%;bottom:10%;width:20px;height:20px"><use href="#sakura"/></svg>
     </div>
@@ -272,11 +319,12 @@ legend{font-weight:700;margin-bottom:8px;font-size:15.5px}
 </main>
 
 <footer>
-  <img src="img/logo-circulo.jpg" alt="Logo Temakeria Oishii">
+  <img src="img/logo-circulo.jpg" alt="Logo Temakeria Oishi">
   <div class="kanji">美味</div>
   <p class="slogan">Sabor que encanta, momentos que ficam!</p>
   <p>📍 Caldas Novas — GO</p>
   <p id="footLinks"></p>
+  <p class="credit">Desenvolvido por <a href="https://www.instagram.com/wmcreatstudio/" target="_blank" rel="noopener"><b>WM Creat Studio</b></a> · <a href="https://www.instagram.com/wmcreatstudio/" target="_blank" rel="noopener">📸 @wmcreatstudio</a></p>
 </footer>
 
 <button class="bar" id="bar" aria-label="Ver meu pedido"><span id="barTxt">0 itens</span><span class="go">Ver pedido →</span></button>
@@ -525,7 +573,7 @@ $('#send').onclick=()=>{
   if(t==='Entrega'&&end.length<8)return fail('Informe o endereço completo para entrega.',F.endereco);
   $('#err').textContent='';
   store.set('oishii.cliente',{nome,endereco:end});
-  const L=['*Novo pedido — Temakeria Oishii* 🍣','',`*Cliente:* ${nome}`,`*Recebimento:* ${t}`];
+  const L=['*Novo pedido — Temakeria Oishi* 🍣','',`*Cliente:* ${nome}`,`*Recebimento:* ${t}`];
   if(t==='Entrega')L.push(`*Endereço:* ${end}`);
   L.push(`*Pagamento:* ${pag}${pag==='Dinheiro'&&troco?` (troco para R$ ${troco})`:''}`,'','*Itens:*');
   lines().forEach(l=>L.push(`${l.q}x ${l.nome}${l.i.off?` (promo -${l.i.off}%)`:''} —${l.i.preco==null?'valor a confirmar':money(l.i.preco*l.q)}`));
