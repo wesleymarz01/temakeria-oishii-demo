@@ -140,6 +140,24 @@ body.adm #admBan{display:block}
 .mesa-badge{flex-shrink:0;padding:8px 13px;border-radius:999px;background:linear-gradient(135deg,#ff8a2b,#e0334f);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 4px 14px #e0334f55}
 .mesa-badge b{font-size:16px}
 @media(max-width:560px){.nav{gap:8px}.mesa-badge{padding:7px 10px;font-size:12.5px}.brand b{font-size:17px}}
+#onde{max-width:1100px;margin:50px auto 0;padding:0 16px}
+#onde h2{font-size:26px;margin:0 0 16px;text-align:center}
+.onde-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:18px}
+@media(max-width:720px){.onde-grid{grid-template-columns:1fr}}
+.onde-info{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.onde-info h3{margin:0 0 8px;font-size:17px;color:var(--gold)}
+.onde-info h3:not(:first-child){margin-top:18px}
+.onde-info p{margin:4px 0;color:var(--muted)}
+.hrs{list-style:none;margin:0;padding:0}
+.hrs li{display:flex;justify-content:space-between;padding:6px 8px;border-radius:8px;color:var(--muted)}
+.hrs li.hoje{background:var(--panel2);color:var(--text);font-weight:700}
+.hrs li.fech span:last-child{color:var(--red-hi)}
+.aberto{font-weight:700;margin-top:10px!important}
+.aberto.on{color:var(--ok)}.aberto.off{color:var(--red-hi)}
+.btn-rota{display:inline-block;margin-top:12px;padding:12px 18px;background:var(--red);color:#fff;border-radius:999px;text-decoration:none;font-weight:700}
+.btn-rota:hover{background:var(--red-hi)}
+.mapa{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-height:320px;background:var(--panel)}
+.mapa iframe{width:100%;height:100%;min-height:320px;border:0;display:block}
 footer{margin-top:60px;text-align:center;padding:36px 18px 110px;border-top:1px solid var(--line);background:radial-gradient(ellipse at 50% 0,#230b12,transparent 70%)}
 footer img{width:84px;height:84px;border-radius:50%;margin:0 auto 10px;box-shadow:0 0 0 2px #8f1a2c}
 footer .slogan{margin:6px 0}
@@ -330,6 +348,21 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   <p class="empty-search" id="noRes">Nenhum item encontrado. Tente outra palavra 🍣</p>
 </main>
 
+<section class="onde" id="onde">
+  <h2>📍 Onde e quando</h2>
+  <div class="onde-grid">
+    <div class="onde-info">
+      <h3>🕕 Horário de funcionamento</h3>
+      <ul class="hrs" id="hrs"></ul>
+      <p class="aberto" id="aberto"></p>
+      <h3>📍 Endereço</h3>
+      <p id="endTxt"></p>
+      <a class="btn-rota" id="rotaBtn" target="_blank" rel="noopener">🧭 Como chegar</a>
+    </div>
+    <div class="mapa"><iframe id="mapaFrame" title="Mapa: como chegar à Temakeria Oishi" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  </div>
+</section>
+
 <footer>
   <img src="img/logo-circulo.jpg" alt="Logo Temakeria Oishi">
   <div class="kanji">美味</div>
@@ -392,6 +425,7 @@ const CONFIG = {
   MAPA: 'https://maps.app.goo.gl/esHiSkaFQVvCrVuK9',
   AVALIACAO: 'https://g.page/r/CdFpeehLENXzEAE/review',
   HORARIO: 'Terça a domingo, das 18h às 23h (segunda fechado)',
+  HORAS: [['Domingo','18:00','23:00'],['Segunda',null,null],['Terça','18:00','23:00'],['Quarta','18:00','23:00'],['Quinta','18:00','23:00'],['Sexta','18:00','23:00'],['Sábado','18:00','23:00']],
   LINKS: 'https://beacons.ai/temakeriaoishii',
   SUPABASE_URL: '',                                // promoções online: https://xxxx.supabase.co
   SUPABASE_KEY: '',                                // chave pública "anon" (pode ficar no site)
@@ -418,7 +452,7 @@ const MENU = [
   ]},
   {id:'bighot', nome:'Big Hot Roll', icone:'🍣', itens:[
     {id:'bh1', nome:'Big Hot Roll Salmão', desc:'Salmão, cebolinha, cream cheese e molho.', preco:39.90, img:'bighot'},
-    {id:'bh2', nome:'Big Hot Roll Camarão', desc:'Camarão, cream cheese e cebolinha.', preco:44.90, img:'bighot'},
+    {id:'bh2', nome:'Big Hot Roll Camarão', desc:'Camarão, cream cheese e cebolinha.', preco:44.90, img:'bighot-camarao'},
   ]},
   {id:'combinados', nome:'Combinados', icone:'🍱', itens:[
     {id:'cb1', nome:'Combinado Variado — 20 peças', preco:59.90, img:'combo20', tag:'Ótimo p/ 1–2',
@@ -439,9 +473,9 @@ const MENU = [
   {id:'especiais', nome:'Especiais', icone:'🍔', itens:[
     {id:'es1', nome:'Hambúrguer de Salmão', desc:'Salmão, cream cheese e cebolinha.', preco:34.90, img:'burger', video:'burger'},
     {id:'es2', nome:'Hambúrguer de Salmão Grelhado', desc:'Salmão grelhado e cream cheese.', preco:34.90, img:'burger', video:'burger'},
-    {id:'es4', nome:'Hambúrguer de Camarão', preco:34.90, img:'burger'},
-    {id:'es5', nome:'Poke de Salmão Cru', desc:'Base de arroz, sunomono, tomate, cebola roxa, manga, abacate, kani, frango, cream cheese e salmão cru.', preco:44.90, img:'logo-circulo'},
-    {id:'es6', nome:'Poke de Salmão Grelhado', desc:'Base de arroz, sunomono, tomate, cebola roxa, manga, abacate, kani, frango, cream cheese e salmão grelhado.', preco:44.90, img:'logo-circulo'},
+    {id:'es4', nome:'Hambúrguer de Camarão', preco:34.90, img:'burger-camarao'},
+    {id:'es5', nome:'Poke de Salmão Cru', desc:'Base de arroz, sunomono, tomate, cebola roxa, manga, abacate, kani, frango, cream cheese e salmão cru.', preco:44.90, img:'poke'},
+    {id:'es6', nome:'Poke de Salmão Grelhado', desc:'Base de arroz, sunomono, tomate, cebola roxa, manga, abacate, kani, frango, cream cheese e salmão grelhado.', preco:44.90, img:'poke'},
     {id:'es3', nome:'Bolinho de Salmão', desc:'Porção com 4 unidades.', preco:29.90, img:'bolinho', video:'bolinho'},
   ]},
   {id:'sashimis', nome:'Sashimis', sufixo:'8 unidades', icone:'🍣', lista:true, itens:[
@@ -555,7 +589,16 @@ function render(){
   if(CONFIG.MAPA)fl.push(`<a href="${esc(CONFIG.MAPA)}" target="_blank" rel="noopener">📍 Como chegar</a>`);
   if(CONFIG.AVALIACAO)fl.push(`<a href="${esc(CONFIG.AVALIACAO)}" target="_blank" rel="noopener">⭐ Avalie a gente</a>`);
   if(CONFIG.INSTAGRAM)fl.push(`<a href="https://instagram.com/${esc(CONFIG.INSTAGRAM)}" target="_blank" rel="noopener">Instagram @${esc(CONFIG.INSTAGRAM)}</a>`);
-  $('#footLinks').innerHTML=(CONFIG.ENDERECO?`<span style="display:block;margin-bottom:6px">${esc(CONFIG.ENDERECO)}<br>🕕 ${esc(CONFIG.HORARIO)}</span>`:'')+fl.join(' · ');
+  $('#footLinks').innerHTML=fl.join(' · ');
+  /* Onde e quando */
+  const now=new Date(),dw=now.getDay(),mn=now.getHours()*60+now.getMinutes();
+  const tm=t=>{const[a,b]=t.split(':');return +a*60+ +b};
+  $('#hrs').innerHTML=CONFIG.HORAS.map((h,k)=>`<li class="${k===dw?'hoje':''}${h[1]?'':' fech'}"><span>${h[0]}</span><span>${h[1]?h[1].replace(':00','h')+' às '+h[2].replace(':00','h'):'Fechado'}</span></li>`).join('');
+  const hj=CONFIG.HORAS[dw],ab=hj[1]&&mn>=tm(hj[1])&&mn<tm(hj[2]),el=$('#aberto');
+  el.textContent=ab?'🟢 Aberto agora':'🔴 Fechado agora';el.className='aberto '+(ab?'on':'off');
+  $('#endTxt').textContent=CONFIG.ENDERECO;
+  $('#rotaBtn').href=CONFIG.MAPA;
+  $('#mapaFrame').src='https://www.google.com/maps?q='+encodeURIComponent('Shopping Diroma, Via Acesso Marina Mofatto, Caldas Novas, GO')+'&output=embed';
 }
 render();
 
