@@ -387,7 +387,11 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
    Se ficar vazio, o WhatsApp abre e o cliente escolhe o contato.  */
 const CONFIG = {
   WHATSAPP: '5564993126815',
-  INSTAGRAM: '',                                   // ex.: 'temakeriaoishii'
+  INSTAGRAM: 'temakeria_oishiii',
+  ENDERECO: 'Edif. Shopping Diroma, Bloco MD10, Via Acesso Marina Mofatto, Sala 07 · Caldas Novas, GO · 75694-025',
+  MAPA: 'https://maps.app.goo.gl/esHiSkaFQVvCrVuK9',
+  AVALIACAO: 'https://g.page/r/CdFpeehLENXzEAE/review',
+  HORARIO: 'Terça a domingo, das 18h às 23h (segunda fechado)',
   LINKS: 'https://beacons.ai/temakeriaoishii',
   SUPABASE_URL: '',                                // promoções online: https://xxxx.supabase.co
   SUPABASE_KEY: '',                                // chave pública "anon" (pode ficar no site)
@@ -403,6 +407,9 @@ const MENU = [
     {id:'tm2', nome:'Temaki Salmão Grelhado', desc:'Salmão grelhado, cebolinha e cream cheese.', preco:39.90, img:'temaki'},
     {id:'tm3', nome:'Temaki Skin Grelhado', desc:'Skin grelhado, cebolinha e cream cheese.', preco:24.90, img:'temaki'},
     {id:'tm4', nome:'Temaki Camarão', desc:'Camarão, cream cheese e cebolinha.', preco:39.90, img:'temaki'},
+    {id:'tm5', nome:'Temaki Frango', preco:24.90, img:'temaki'},
+    {id:'tm6', nome:'Temaki sem arroz de Salmão', desc:'Versão sem arroz.', preco:44.90, img:'temaki'},
+    {id:'tm7', nome:'Temaki sem arroz de Camarão', desc:'Versão sem arroz.', preco:49.90, img:'temaki'},
   ]},
   {id:'hotroll', nome:'Hot Roll', icone:'🔥', itens:[
     {id:'hr1', nome:'Hot Roll Salmão Grelhado', desc:'Salmão grelhado, cebolinha, cream cheese e molho tarê. 8 peças.', preco:34.90, img:'hotroll'},
@@ -422,15 +429,40 @@ const MENU = [
      pecas:['6 Niguiri de salmão','10 Uramaki filadélfia','4 Joy de salmão']},
     {id:'cb4', nome:'Combinado Salmão — 40 peças', preco:139.80, img:'salmao40', tag:'Premium',
      pecas:['6 Niguiri de salmão','6 Joy de salmão','10 Uramaki filadélfia','10 Hossomaki','8 Fatias de sashimi']},
+    {id:'cb5', nome:'Combinado Especial — 40 peças', preco:129.90, img:'combo20', desc:'Variado 20 peças + Salmão 20 peças.',
+     pecas:['6 Hossomaki de salmão','4 Harumaki de salmão','4 Hot roll','2 Niguiri de salmão','2 Niguiri de peixe branco','2 Niguiri skin','6 Niguiri de salmão','10 Uramaki filadélfia','4 Joy de salmão']},
+    {id:'cb6', nome:'Combinado Especial — 80 peças', preco:259.90, img:'combo40', desc:'Variado 40 peças + Salmão 40 peças.',
+     pecas:['8 Hossomaki de salmão','8 Harumaki de salmão','8 Hot roll','4 Niguiri de salmão','4 Niguiri de peixe branco','4 Niguiri skin','4 Sashimis','6 Niguiri de salmão','6 Joy de salmão','10 Uramaki filadélfia','10 Hossomaki','8 Fatias de sashimi']},
+    {id:'cb7', nome:'Combinado Frito de Salmão', desc:'Temaki, Big Hot e porção de Hot Roll de salmão (8 peças).', preco:109.90, img:'hotroll'},
+    {id:'cb8', nome:'Combinado Frito de Camarão', desc:'Temaki, Big Hot e porção de Hot Roll de camarão (8 peças).', preco:124.90, img:'hotroll'},
   ]},
   {id:'especiais', nome:'Especiais', icone:'🍔', itens:[
     {id:'es1', nome:'Hambúrguer de Salmão', desc:'Salmão, cream cheese e cebolinha.', preco:34.90, img:'burger', video:'burger'},
     {id:'es2', nome:'Hambúrguer de Salmão Grelhado', desc:'Salmão grelhado e cream cheese.', preco:34.90, img:'burger', video:'burger'},
+    {id:'es4', nome:'Hambúrguer de Camarão', preco:34.90, img:'burger'},
+    {id:'es5', nome:'Poke de Salmão Cru', desc:'Base de arroz, sunomono, tomate, cebola roxa, manga, abacate, kani, frango, cream cheese e salmão cru.', preco:44.90, img:'logo-circulo'},
+    {id:'es6', nome:'Poke de Salmão Grelhado', desc:'Base de arroz, sunomono, tomate, cebola roxa, manga, abacate, kani, frango, cream cheese e salmão grelhado.', preco:44.90, img:'logo-circulo'},
     {id:'es3', nome:'Bolinho de Salmão', desc:'Porção com 4 unidades.', preco:29.90, img:'bolinho', video:'bolinho'},
+  ]},
+  {id:'sashimis', nome:'Sashimis', sufixo:'8 unidades', icone:'🍣', lista:true, itens:[
+    {id:'sa1', nome:'Sashimi de Salmão', preco:34.90, img:'logo-circulo'},
+    {id:'sa2', nome:'Sashimi de Tilápia', preco:29.90, img:'logo-circulo'},
   ]},
   {id:'ceviche', nome:'Ceviche e Carpaccio', icone:'🐟', itens:[
     {id:'cv1', nome:'Carpaccio de Salmão', desc:'Salmão, molho shoyu, suco de laranja e limão.', preco:44.90, img:'carpaccio'},
     {id:'cv2', nome:'Ceviche de Tilápia', desc:'Tilápia, limão, azeite, sal e cebola roxa.', preco:39.90, img:'ceviche'},
+  ]},
+  {id:'quentes', nome:'Pratos Quentes', icone:'🍜', lista:true, itens:[
+    {id:'pq1', nome:'Tepan de Salmão (arroz e legumes)', preco:49.90, img:'logo-circulo'},
+    {id:'pq2', nome:'Tepan de Frango (arroz e legumes)', preco:39.90, img:'logo-circulo'},
+    {id:'pq3', nome:'Yakisoba 500g — Frango', preco:39.90, img:'logo-circulo'},
+    {id:'pq4', nome:'Yakisoba 500g — Carne', preco:39.90, img:'logo-circulo'},
+    {id:'pq5', nome:'Yakisoba 500g — Frango e carne', preco:39.90, img:'logo-circulo'},
+  ]},
+  {id:'porcoes', nome:'Porções', icone:'🥟', lista:true, itens:[
+    {id:'po1', nome:'Porção de Guioza (10 un.)', preco:19.90, img:'logo-circulo'},
+    {id:'po2', nome:'Porção de Tilápia Empanada', preco:49.90, img:'logo-circulo'},
+    {id:'po3', nome:'Porção de Camarão Alho e Óleo', preco:89.90, img:'logo-circulo'},
   ]},
   {id:'sucos', nome:'Sucos de polpa', sufixo:'500ml', icone:'🥤', lista:true, itens:[
     {id:'su1', nome:'Maracujá', preco:14.90, img:'maracuja'},
@@ -520,8 +552,10 @@ function render(){
     ${c.nota?`<p class="cat-note hot">${c.nota}</p>`:'<p class="cat-note"></p>'}
     <div class="${c.lista?'list':'grid'}">${c.itens.map(i=>c.lista?row(i,c):card(i,c.promo?ITEM[i.id].cat:c)).join('')}</div></section>`).join('');
   const fl=[];
+  if(CONFIG.MAPA)fl.push(`<a href="${esc(CONFIG.MAPA)}" target="_blank" rel="noopener">📍 Como chegar</a>`);
+  if(CONFIG.AVALIACAO)fl.push(`<a href="${esc(CONFIG.AVALIACAO)}" target="_blank" rel="noopener">⭐ Avalie a gente</a>`);
   if(CONFIG.INSTAGRAM)fl.push(`<a href="https://instagram.com/${esc(CONFIG.INSTAGRAM)}" target="_blank" rel="noopener">Instagram @${esc(CONFIG.INSTAGRAM)}</a>`);
-  $('#footLinks').innerHTML=fl.join(' · ');
+  $('#footLinks').innerHTML=(CONFIG.ENDERECO?`<span style="display:block;margin-bottom:6px">${esc(CONFIG.ENDERECO)}<br>🕕 ${esc(CONFIG.HORARIO)}</span>`:'')+fl.join(' · ');
 }
 render();
 
